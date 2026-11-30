@@ -92,6 +92,20 @@ test("rejects cross-origin state-changing requests", async () => {
         body: JSON.stringify({ title: "Unauthorized" })
     });
     assert.equal(res.status, 403);
+
+    const formRes = await fetch(`${baseUrl}/api/tasks`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: "title=CSRF"
+    });
+    assert.equal(formRes.status, 415);
+
+    const emptyRes = await fetch(`${baseUrl}/api/tasks`, {
+        method: "POST"
+    });
+    assert.equal(emptyRes.status, 400);
 });
 
 test("health endpoint reports missing key by default and connected when BYOK header is sent", async () => {

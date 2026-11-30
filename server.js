@@ -139,7 +139,23 @@ function createApp(options = {}) {
         return res.status(403).json({ error: "Cross-origin request rejected." });
     });
 
+    app.use((req, res, next) => {
+        if (["POST", "PUT", "PATCH", "DELETE"].includes(req.method)) {
+            const contentType = String(req.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
+            if (["application/x-www-form-urlencoded", "multipart/form-data", "text/plain"].includes(contentType)) {
+                return res.status(415).json({ error: "Unsupported media type. JSON required." });
+            }
+        }
+        return next();
+    });
+
     app.use(express.json({ limit: "256kb" }));
+    app.use((req, res, next) => {
+        if (!req.body || typeof req.body !== "object") {
+            req.body = {};
+        }
+        return next();
+    });
     app.use((err, req, res, next) => {
         if (err && err.type === "entity.parse.failed") {
             return res.status(400).json({ error: "Invalid JSON payload." });
