@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentora - AI Productivity Companion</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <main class="landing">
+    <div class="landing-inner">
+      <div class="brand-pill">Mentora</div>
+      <h1>Personal Productivity Companion</h1>
+      <p class="tagline">
+        Track goals, daily habits, and tasks with AI feedback grounded in your workspace data.
+      </p>
+
+      <div class="entry-card">
+        <form id="entryForm" class="entry-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="username">Your name</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              class="input"
+              placeholder="Enter your name"
+              autocomplete="name"
+              enterkeyhint="go"
+              maxlength="60"
+              aria-describedby="username-error"
+              required
+            />
+            <div id="username-error" class="form-error" role="alert" aria-live="polite"></div>
+          </div>
+          <button type="submit" class="btn btn-primary entry-submit">Get Started</button>
+        </form>
+
+        <div id="resumeBox" class="resume-box" hidden>
+          <span id="resumeText">Welcome back</span>
+          <a href="dashboard.html" class="btn btn-secondary btn-sm">Open Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="landing-footer">Mentora</footer>
+
+  <script src="index.js"></script>
+</body>
+</html>

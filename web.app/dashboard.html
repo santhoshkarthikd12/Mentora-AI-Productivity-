@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentora - Command Center</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <dialog id="app-modal" class="modal-dialog" aria-labelledby="modal-title" closedby="any">
+    <div class="modal-header">
+      <h2 id="modal-title">Add</h2>
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close dialog">Close</button>
+    </div>
+    <div id="modal-body" class="modal-body"></div>
+  </dialog>
+
+  <dialog id="confirm-modal" class="modal-dialog" aria-labelledby="confirm-title" closedby="any">
+    <div class="modal-header">
+      <h2 id="confirm-title">Confirm Action</h2>
+      <button type="button" class="modal-close" id="confirm-close-btn" aria-label="Close confirmation">Close</button>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-message" class="confirm-message"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirm-cancel-btn" autofocus>Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok-btn">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="mobile-drawer" class="mobile-drawer" aria-label="Navigation menu" closedby="any">
+    <div class="drawer-top">
+      <span class="logo-mark">MENTORA</span>
+      <button type="button" class="modal-close" id="drawer-close-btn" aria-label="Close navigation menu">Close</button>
+    </div>
+    <ul class="nav-links" id="mobile-nav-links">
+      <li><a href="#" data-section="sec-dashboard" class="active">Dashboard</a></li>
+      <li><a href="#" data-section="sec-tasks">Tasks</a></li>
+      <li><a href="#" data-section="sec-goals">Goals &amp; Habits</a></li>
+      <li><a href="#" data-section="sec-plan">My Plan</a></li>
+      <li><a href="#" data-section="sec-insights">Insights</a></li>
+      <li><a href="bot.html">AI Chat</a></li>
+      <li><a href="#" data-section="sec-settings">Settings</a></li>
+    </ul>
+    <div class="nav-footer">
+      <span class="status-dot" id="mobile-status-dot"></span>
+      <span class="status-text" id="mobile-status-text">Checking AI...</span>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="shell">
+    <nav class="sidebar" aria-label="Primary navigation">
+      <div class="logo">
+        <div class="logo-mark">MENTORA</div>
+        <div class="logo-sub" id="sidebar-username">Command Center</div>
+      </div>
+      <ul class="nav-links" id="desktop-nav-links">
+        <li><a href="#" data-section="sec-dashboard" class="active">Dashboard</a></li>
+        <li><a href="#" data-section="sec-tasks">Tasks</a></li>
+        <li><a href="#" data-section="sec-goals">Goals &amp; Habits</a></li>
+        <li><a href="#" data-section="sec-plan">My Plan</a></li>
+        <li><a href="#" data-section="sec-insights">Insights</a></li>
+        <li><a href="bot.html">AI Chat</a></li>
+        <li><a href="#" data-section="sec-settings">Settings</a></li>
+      </ul>
+      <div class="nav-footer">
+        <span class="status-dot" id="ai-status-dot"></span>
+        <span class="status-text" id="ai-status-text">Checking AI...</span>
+      </div>
+    </nav>
+
+    <div class="main-column">
+      <header class="mobile-bar">
+        <div class="mobile-bar-left">
+          <button type="button" class="btn btn-ghost btn-sm" id="drawer-open-btn" aria-label="Open navigation menu" aria-controls="mobile-drawer" aria-expanded="false">Menu</button>
+          <span class="logo-mark mobile-logo-mark">MENTORA</span>
+        </div>
+        <a href="bot.html" class="btn btn-primary btn-sm">AI Chat</a>
+      </header>
+
+      <main class="content">
+        <div class="loading-bar" id="loading-bar" hidden></div>
+        <div id="dash-error" class="error-banner" role="alert" hidden>
+          <span id="dash-error-text"></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="retry-load-btn">Retry</button>
+        </div>
+
+        <section class="section" id="sec-dashboard">
+          <div class="page-header">
+            <div>
+              <h1 id="dash-greeting">Welcome back</h1>
+              <p>Your productivity overview, synced with your workspace database.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-ghost" data-refresh>Refresh</button>
+              <button type="button" class="btn btn-secondary" data-open-goal>+ Goal</button>
+              <button type="button" class="btn btn-primary" data-open-task>+ New Task</button>
+            </div>
+          </div>
+
+          <div id="daily-reminder-banner" class="reminder-banner" hidden>
+            <span><strong>Daily Habit Reminder:</strong> Log at least one habit or complete a task today to maintain your streak.</span>
+            <button type="button" class="btn btn-secondary btn-sm" data-goto="sec-goals">Log Habit</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Consistency</div>
+              <div class="stat-value" id="stat-consistency">--</div>
+              <div class="stat-unit">Last 30 days</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Current Streak</div>
+              <div class="stat-value" id="stat-streak">--</div>
+              <div class="stat-unit">Days in a row</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Missed Days</div>
+              <div class="stat-value danger" id="stat-missed">--</div>
+              <div class="stat-unit">No activity logged</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Active Days</div>
+              <div class="stat-value info" id="stat-active">--</div>
+              <div class="stat-unit">Out of 30 days</div>
+            </div>
+          </div>
+
+          <div class="overview-top-grid">
+            <div class="card-box">
+              <h2>Mood Check-in</h2>
+              <p class="card-sub">Log how you feel today so Mentora can calibrate accountability.</p>
+              <div class="mood-options">
+                <button type="button" class="mood-btn" data-mood="great">Great</button>
+                <button type="button" class="mood-btn" data-mood="good">Good</button>
+                <button type="button" class="mood-btn" data-mood="neutral">Neutral</button>
+                <button type="button" class="mood-btn" data-mood="low">Low</button>
+              </div>
+              <div class="mood-response" id="mood-response" hidden></div>
+            </div>
+
+            <div class="card-box chat-cta">
+              <div>
+                <h2>Talk to Mentora</h2>
+                <p class="card-sub">Get feedback grounded in your active goals, habits, and tasks.</p>
+              </div>
+              <div class="chat-cta-actions">
+                <a href="bot.html" class="btn btn-primary">Open Mentora Chat</a>
+                <button type="button" class="btn btn-ghost" data-goto="sec-insights">View Insights</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Recent Tasks</h3>
+              <div class="panel-header-right">
+                <span class="panel-count" id="dash-tasks-count">0</span>
+                <button type="button" class="btn btn-secondary btn-sm" data-open-task>+ Add</button>
+              </div>
+            </div>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="Recent tasks">
+              <table>
+                <thead><tr><th>Title</th><th>Status</th><th>Priority</th><th>Actions</th></tr></thead>
+                <tbody id="dash-tasks-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Active Goals &amp; Habits</h3>
+              <div class="panel-header-right">
+                <span class="panel-count" id="dash-goals-count">0</span>
+                <button type="button" class="btn btn-secondary btn-sm" data-open-goal>+ Add</button>
+              </div>
+            </div>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="Active goals and habits">
+              <table>
+                <thead><tr><th>Title</th><th>Type</th><th>Frequency</th><th>Actions</th></tr></thead>
+                <tbody id="dash-goals-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="sec-tasks" hidden>
+          <div class="page-header">
+            <div>
+              <h1>Tasks</h1>
+              <p>Create, filter, complete, and manage your daily tasks.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-ghost" data-refresh>Refresh</button>
+              <button type="button" class="btn btn-primary" data-open-task>+ New Task</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <div class="filter-tabs" role="tablist" aria-label="Filter tasks">
+                <button type="button" class="filter-tab active" data-task-filter="all">All</button>
+                <button type="button" class="filter-tab" data-task-filter="pending">Pending</button>
+                <button type="button" class="filter-tab" data-task-filter="done">Completed</button>
+              </div>
+              <span class="panel-count" id="tasks-count">0</span>
+            </div>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="All tasks">
+              <table>
+                <thead><tr><th>Title</th><th>Status</th><th>Priority</th><th>Due Date</th><th>Actions</th></tr></thead>
+                <tbody id="tasks-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="sec-goals" hidden>
+          <div class="page-header">
+            <div>
+              <h1>Goals &amp; Habits</h1>
+              <p>Track long-term goals and log daily habits to build consistency.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-ghost" data-refresh>Refresh</button>
+              <button type="button" class="btn btn-primary" data-open-goal>+ New Goal</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>All Goals &amp; Habits</h3>
+              <span class="panel-count" id="goals-count">0</span>
+            </div>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="All goals and habits">
+              <table>
+                <thead><tr><th>Title</th><th>Type</th><th>Frequency / Target</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="goals-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="sec-plan" hidden>
+          <div class="page-header">
+            <div>
+              <h1>My 30-Day Plan</h1>
+              <p>Your locked execution board and daily progress checkmarks.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Active Plan</h3>
+              <span class="panel-count" id="plan-badge-label">--</span>
+            </div>
+            <div class="panel-body">
+              <p id="plan-description" class="plan-desc-text"></p>
+              <p class="panel-note">Manage individual habits in the Goals &amp; Habits section.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>30-Day Execution Board</h3>
+              <span class="panel-note">Click a day to cycle: Done, Missed, or Clear</span>
+            </div>
+            <div class="panel-body">
+              <div class="tracker-grid-dash" id="plan-tracker"></div>
+              <div class="tracker-summary">
+                <div class="tracker-legend-items">
+                  <span>Done: Completed</span>
+                  <span>Miss: Missed</span>
+                  <span class="legend-today">Day 1 Highlighted</span>
+                </div>
+                <span id="plan-tracker-summary" class="font-mono"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="sec-insights" hidden>
+          <div class="page-header">
+            <div>
+              <h1>Insights</h1>
+              <p>Daily productivity principles and behavioral signals from your profile.</p>
+            </div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-tag">Today's Lesson</div>
+            <h3 id="insight-title">Loading...</h3>
+            <p id="insight-body"></p>
+          </div>
+          <div class="sw-grid-dash">
+            <div class="sw-panel">
+              <div class="sw-head str">Strengths</div>
+              <div id="insight-strengths"></div>
+            </div>
+            <div class="sw-panel">
+              <div class="sw-head weak">Focus Areas</div>
+              <div id="insight-weaknesses"></div>
+            </div>
+          </div>
+          <div class="insight-card accent-blue">
+            <div class="insight-tag">Behavior Pattern</div>
+            <h3 id="pattern-dash-title">Analyzing baseline...</h3>
+            <p id="pattern-dash-body"></p>
+          </div>
+        </section>
+
+        <section class="section" id="sec-settings" hidden>
+          <div class="page-header">
+            <div>
+              <h1>Settings</h1>
+              <p>Manage your local profile, coaching preferences, and workspace data.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><h3>Profile</h3></div>
+            <div class="panel-body">
+              <div id="settings-profile" class="profile-summary"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><h3>Gemini API Key (Browser Session)</h3></div>
+            <div class="panel-body">
+              <form id="settings-gemini-form" class="modal-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="settings-gemini-key">Your Gemini API Key</label>
+                  <input id="settings-gemini-key" type="password" class="input" placeholder="Paste your own Gemini API key" autocomplete="off" />
+                  <span class="form-hint">Stored only in browser sessionStorage. Never saved to the server or repository.</span>
+                </div>
+                <div class="header-actions">
+                  <button type="submit" class="btn btn-primary btn-sm">Save Session Key</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="settings-gemini-clear">Clear Key</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><h3>Preferences</h3></div>
+            <div class="panel-body-compact">
+              <div class="setting-row-dash">
+                <div class="setting-info-dash">
+                  <b>Adaptive Mode</b>
+                  <p>Mentora adjusts coaching intensity based on your recent consistency</p>
+                </div>
+                <label class="toggle-dash">
+                  <input type="checkbox" id="ds-adaptive" checked />
+                  <span class="toggle-track-dash"></span>
+                  <span class="toggle-thumb-dash"></span>
+                </label>
+              </div>
+              <div class="setting-row-dash">
+                <div class="setting-info-dash">
+                  <b>Strict Mode</b>
+                  <p>Direct accountability - calls out missed targets without softening</p>
+                </div>
+                <label class="toggle-dash">
+                  <input type="checkbox" id="ds-strict" />
+                  <span class="toggle-track-dash"></span>
+                  <span class="toggle-thumb-dash"></span>
+                </label>
+              </div>
+              <div class="setting-row-dash">
+                <div class="setting-info-dash">
+                  <b>Daily Reminders</b>
+                  <p>Display a daily habit reminder banner on the dashboard</p>
+                </div>
+                <label class="toggle-dash">
+                  <input type="checkbox" id="ds-remind" checked />
+                  <span class="toggle-track-dash"></span>
+                  <span class="toggle-thumb-dash"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><h3>Data &amp; Reset</h3></div>
+            <div class="settings-actions">
+              <button type="button" class="btn btn-secondary" id="reset-onboarding-btn">Redo Onboarding</button>
+              <button type="button" class="btn btn-danger" id="clear-data-btn">Clear Local Profile</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

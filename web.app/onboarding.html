@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentora - Onboarding</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="onboarding.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="progress-bar-header">
+    <a href="index.html" class="logo-sm">MENTORA</a>
+    <div class="phase-dots" id="phaseDots" aria-hidden="true"></div>
+    <div class="phase-label" id="phaseLabel" aria-live="polite">Phase 1 of 9</div>
+  </header>
+
+  <main class="onboarding-main">
+    <section class="stage" id="phase-1" aria-labelledby="p1-heading">
+      <div class="card">
+        <div class="phase-num">Phase 01</div>
+        <h1 id="p1-heading" tabindex="-1">Who are you?</h1>
+        <p class="sub">Start with the basics so Mentora can tailor your goals and coaching tone.</p>
+        <div class="fields-stack">
+          <div class="form-group">
+            <label class="form-label" for="p1-name">Your Name <span aria-hidden="true">*</span></label>
+            <input class="input" id="p1-name" type="text" placeholder="e.g. Alex" autocomplete="name" required />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="p1-age">Age <span aria-hidden="true">*</span></label>
+              <input class="input" id="p1-age" type="number" placeholder="22" min="10" max="120" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="p1-role">Role / Identity</label>
+              <select class="select" id="p1-role">
+                <option value="">Select...</option>
+                <option>Student</option>
+                <option>Developer</option>
+                <option>Designer</option>
+                <option>Entrepreneur</option>
+                <option>Professional</option>
+                <option>Freelancer</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="p1-bio">One-line bio</label>
+            <input class="input" id="p1-bio" type="text" placeholder="e.g. Builder focused on shipping consistently" maxlength="160" />
+          </div>
+        </div>
+        <div class="phase-error" id="err-1" role="alert"></div>
+        <div class="nav-btns">
+          <button type="button" class="btn btn-primary" data-next="1">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="phase-2" aria-labelledby="p2-heading" hidden>
+      <div class="card">
+        <div class="phase-num">Phase 02</div>
+        <h1 id="p2-heading" tabindex="-1">Your current baseline</h1>
+        <p class="sub">Baseline numbers help Mentora surface practical improvements.</p>
+        <div class="fields-stack">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="p2-screen">Daily Screen Time (hours)</label>
+              <input class="input" id="p2-screen" type="number" placeholder="6" min="0" max="24" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="p2-water">Water Intake (glasses/day)</label>
+              <input class="input" id="p2-water" type="number" placeholder="4" min="0" max="30" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="p2-pages">Pages Read / Day</label>
+              <input class="input" id="p2-pages" type="number" placeholder="0" min="0" max="500" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="p2-wake">Wake Up Time</label>
+              <input class="input" id="p2-wake" type="time" value="07:00" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="p2-problem">Biggest current bottleneck</label>
+            <select class="select" id="p2-problem">
+              <option value="">Select...</option>
+              <option>Procrastination</option>
+              <option>Lack of focus</option>
+              <option>No routine</option>
+              <option>Low energy</option>
+              <option>Distraction / Social media</option>
+              <option>No clear goals</option>
+              <option>Stress / Anxiety</option>
+            </select>
+          </div>
+        </div>
+        <div class="phase-error" id="err-2" role="alert"></div>
+        <div class="nav-btns">
+          <button type="button" class="btn btn-ghost" data-prev="2">Back</button>
+          <button type="button" class="btn btn-primary" data-next="2">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="phase-3" aria-labelledby="p3-heading" hidden>
+      <div class="card">
+        <div class="phase-num">Phase 03</div>
+        <h1 id="p3-heading" tabindex="-1">Focus areas</h1>
+        <p class="sub">Select the habits and areas you want to build. Core items will be added to your dashboard.</p>
+        <div class="chip-grid" id="interest-chips">
+          <button type="button" class="chip" data-val="Learning" aria-pressed="false">Learning</button>
+          <button type="button" class="chip" data-val="Journaling" aria-pressed="false">Journaling</button>
+          <button type="button" class="chip" data-val="Workout" aria-pressed="false">Workout</button>
+          <button type="button" class="chip" data-val="Cleaning" aria-pressed="false">Cleaning</button>
+          <button type="button" class="chip" data-val="Meditation" aria-pressed="false">Meditation</button>
+          <button type="button" class="chip" data-val="Coding" aria-pressed="false">Coding</button>
+          <button type="button" class="chip" data-val="Reading" aria-pressed="false">Reading</button>
+          <button type="button" class="chip" data-val="Music" aria-pressed="false">Music</button>
+          <button type="button" class="chip" data-val="Art & Design" aria-pressed="false">Art &amp; Design</button>
+          <button type="button" class="chip" data-val="Finance" aria-pressed="false">Finance</button>
+          <button type="button" class="chip" data-val="Networking" aria-pressed="false">Networking</button>
+          <button type="button" class="chip" data-val="Sleep optimization" aria-pressed="false">Sleep</button>
+        </div>
+        <div class="nav-btns">
+          <button type="button" class="btn btn-ghost" data-prev="3">Back</button>
+          <button type="button" class="btn btn-primary" data-next="3">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="phase-4" aria-labelledby="p4-heading" hidden>
+      <div class="card">
+        <div class="phase-num">Phase 04</div>
+        <h1 id="p4-heading" tabindex="-1">Your ideal weekly routine</h1>
+        <p class="sub">Set your target schedule for each day of the week.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Ideal weekly routine">
+          <table class="habit-table">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Wake</th>
+                <th>Study (hrs)</th>
+                <th>Workout</th>
+                <th>Free Time</th>
+              </tr>
+            </thead>
+            <tbody id="habitTableBody"></tbody>
+          </table>
+        </div>
+        <div class="nav-btns">
+          <button type="button" class="btn btn-ghost" data-prev="4">Back</button>
+          <button type="button" class="btn btn-primary" id="phase4-next" data-next="4">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="phase-5" aria-labelledby="p5-heading" hidden>
+      <div class="card">
+        <div class="phase-num">Phase 05</div>
+        <h1 id="p5-heading" tabindex="-1">Your 30-day shift</h1>
+        <p class="sub">A side-by-side snapshot of your baseline versus where consistent execution takes you.</p>
+        <div class="transform-split">
+          <div class="transform-col">
+            <h2 class="old">Current Baseline</h2>
+            <div id="old-you-list"></div>
+          </div>
+          <div class="transform-col new-you">
+            <h2 class="new">Target State</h2>
+            <div id="new-you-list"></div>
+          </div>
+        </div>
+        <div class="lesson-box">
+          <div class="lesson-tag">Mentora Note</div>
+          <h3 id="transform-quote">Discipline is choosing what you want most over what you want now.</h3>
+          <p id="transform-sub">Your baseline is clear. Now the daily work begins.</p>
+        </div>
+        <div class="nav-btns">
+          <button type="button" class="btn btn-ghost" data-prev="5">Back</button>
+          <button type="button" class="btn btn-primary" data-next="5">I'm Ready</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="phase-6" aria-labelledby="p6-heading" hidden>
+      <div class="card">
+        <div class="phase-num">Phase 06</div>
+        <h1 id="p6-heading" tabindex="-1">Choose your 30-day plan</h1>
+        <p class="sub">Pick the intensity level that matches your current discipline.</p>
+        <div class="plan-grid">
+          <button type="button" class="plan-card" data-plan="easy" aria-pressed="false">
+            <span class="plan-badge easy">Easy</span>
+            <h3>Foundation</h3>
+            <p>Build core habits gently. One new habit per week with sustainable pacing.</p>
+            <span class="plan-check" aria-hidden="true">Selected</span>
+          </button>
+          <button type="button" class="plan-card" data-plan="intermediate" aria-pressed="false">
+            <span class="plan-badge inter">Intermediate</span>
+            <h3>Momentum</h3>
+            <p>Run 3 habits simultaneously with structured daily blocks and check-ins.</p>
+            <span class="plan-check" aria-hidden="true">Selected</span>
+          </button>
+          <button type="button" class="plan-card" data-plan="advanced" aria-pressed="false">
+            <span class="plan-badge hard">Advanced</span>
+            <h3>Transformation</h3>
+            <p>Full routine overhaul with strict daily accountability and high output.</p>
+            <span class="plan-check" aria-hidden="true">Selected</span>
+          </button>
+        </div>
+        <div class="phase-error" id="err-6" role="alert"></div>
+        <div class="nav-btns">
+          <button type="button" class="btn btn-ghost" data-prev="6">Back</button>
+          <button type="button" class="btn btn-primary" id="plan-next-btn" data-next="6">Lock Plan</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="phase-7" aria-labelledby="p7-heading" hidden>
+      <div class="card">
+        <div class="phase-num">Phase 07</div>
+        <h1 id="p7-heading" tabindex="-1">30-day execution board</h1>
+        <p class="sub">Click any day to mark it completed, missed, or clear it. You can also manage this later in My Plan.</p>
+        <div class="tracker-grid" id="trackerGrid"></div>
+        <div class="tracker-legend">
+          <span>Done: Completed</span>
+          <span>Miss: Missed</span>
+          <span class="legend-today">Day 1 Highlighted</span>
+        </div>
+        <div class="nav-btns">
+          <button type="button" class="btn btn-ghost" data-prev="7">Back</button>
+          <button type="button" class="btn btn-primary" data-next="7">View Insights</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="phase-8" aria-labelledby="p8-heading" hidden>
+      <div class="card">
+        <div class="phase-num">Phase 08</div>
+        <h1 id="p8-heading" tabindex="-1">Today's Insight</h1>
+        <p class="sub">Mentora surfaces a daily lesson and behavioral snapshot from your baseline.</p>
+        <div class="lesson-box">
+          <div class="lesson-tag">Daily Lesson</div>
+          <h3 id="lesson-title">The Power of Micro-Commitments</h3>
+          <p id="lesson-body">Starting small is strategy. Every lasting change begins with repeated proof.</p>
+        </div>
+        <div class="lesson-box info">
+          <div class="lesson-tag">Behavioral Pattern</div>
+          <h3 id="pattern-title">Starting Phase</h3>
+          <p id="pattern-body">Complete tasks and log habits daily for deeper behavioral analysis.</p>
+        </div>
+        <div class="nav-btns">
+          <button type="button" class="btn btn-ghost" data-prev="8">Back</button>
+          <button type="button" class="btn btn-primary" data-next="8">Settings</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="phase-9" aria-labelledby="p9-heading" hidden>
+      <div class="card">
+        <div class="phase-num">Phase 09</div>
+        <h1 id="p9-heading" tabindex="-1">Settings &amp; Baseline Review</h1>
+        <p class="sub">Review your starting strengths and customize Mentora's coaching behavior.</p>
+
+        <div class="sw-grid">
+          <div class="sw-card">
+            <h3 class="str">Strengths</h3>
+            <div id="strengths-list"></div>
+          </div>
+          <div class="sw-card">
+            <h3 class="weak">Focus Areas</h3>
+            <div id="weaknesses-list"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <h4>Adaptive Mode</h4>
+              <p>Adjust coaching intensity based on your recent consistency</p>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="tog-adaptive" checked />
+              <span class="toggle-track"></span>
+              <span class="toggle-thumb"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <h4>Strict Mode</h4>
+              <p>Direct accountability on missed tasks and habits</p>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="tog-strict" />
+              <span class="toggle-track"></span>
+              <span class="toggle-thumb"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <h4>Daily Reminders</h4>
+              <p>Display a daily habit check-in banner on your dashboard</p>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="tog-remind" checked />
+              <span class="toggle-track"></span>
+              <span class="toggle-thumb"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="phase-error" id="err-9" role="alert"></div>
+        <div class="nav-btns">
+          <button type="button" class="btn btn-ghost" data-prev="9">Back</button>
+          <button type="button" class="btn btn-primary" id="finish-btn">Enter Dashboard</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-credit">Mentora</footer>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>

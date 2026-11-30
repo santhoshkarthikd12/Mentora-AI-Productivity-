@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentora - AI Chat</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="bot.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <dialog id="api-key-dialog" class="modal-dialog" aria-labelledby="api-key-title" closedby="any">
+    <div class="modal-header">
+      <h2 id="api-key-title">Gemini API Key</h2>
+      <button type="button" class="modal-close" id="api-key-close" aria-label="Close">Close</button>
+    </div>
+    <form id="api-key-form" class="modal-body" novalidate>
+      <p class="confirm-message">
+        Enter your own Gemini API key to chat. It stays only in your browser session and is never stored on the server or in the repository.
+      </p>
+      <div class="form-group">
+        <label class="form-label" for="gemini-key-input">Gemini API Key</label>
+        <input
+          id="gemini-key-input"
+          type="password"
+          class="input"
+          placeholder="Paste your Gemini API key"
+          autocomplete="off"
+          autofocus
+        />
+        <div id="gemini-key-status" class="form-hint"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="api-key-clear">Clear Key</button>
+        <button type="button" class="btn btn-ghost" id="api-key-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Key</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="chat-confirm-dialog" class="modal-dialog" aria-labelledby="chat-confirm-title" closedby="any">
+    <div class="modal-header">
+      <h2 id="chat-confirm-title">Confirm</h2>
+      <button type="button" class="modal-close" id="chat-confirm-close" aria-label="Close">Close</button>
+    </div>
+    <div class="modal-body">
+      <p id="chat-confirm-message" class="confirm-message"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="chat-confirm-cancel" autofocus>Cancel</button>
+        <button type="button" class="btn btn-danger" id="chat-confirm-ok">Delete</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="sessions-drawer" class="sessions-drawer" aria-label="Chat history" closedby="any">
+    <div class="drawer-inner">
+      <div class="sidebar-top">
+        <div class="sidebar-brand-row">
+          <a href="dashboard.html" class="brand-link">MENTORA</a>
+          <button type="button" class="modal-close" id="drawer-close-btn" aria-label="Close history">Close</button>
+        </div>
+        <button type="button" class="btn btn-primary new-chat-btn" id="mobile-new-chat-btn">+ New Chat</button>
+      </div>
+      <div class="sessions-list-wrap">
+        <div class="sessions-label">Chat History</div>
+        <ul class="session-list" id="mobile-session-list"></ul>
+      </div>
+      <div class="sidebar-bottom">
+        <a href="dashboard.html" class="btn btn-ghost btn-sm">Dashboard</a>
+        <button type="button" class="btn btn-danger btn-sm" id="mobile-clear-all-btn">Clear All</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="chat-shell">
+    <aside class="sessions-sidebar" aria-label="Chat history">
+      <div class="sidebar-top">
+        <div class="sidebar-brand-row">
+          <a href="dashboard.html" class="brand-link">MENTORA</a>
+          <a href="dashboard.html" class="btn btn-ghost btn-sm">Dashboard</a>
+        </div>
+        <button type="button" class="btn btn-primary new-chat-btn" id="new-chat-btn">+ New Chat</button>
+      </div>
+      <div class="sessions-list-wrap">
+        <div class="sessions-label">Chat History</div>
+        <ul class="session-list" id="desktop-session-list"></ul>
+      </div>
+      <div class="sidebar-bottom">
+        <span class="session-count-label" id="session-count-label">0 chats</span>
+        <button type="button" class="btn btn-danger btn-sm" id="clear-all-btn">Clear All</button>
+      </div>
+    </aside>
+
+    <div class="chat-main">
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <button type="button" class="btn btn-ghost btn-sm mobile-menu-btn" id="drawer-open-btn" aria-label="Open chat history" aria-controls="sessions-drawer" aria-expanded="false">History</button>
+          <div>
+            <div class="chat-title" id="mentoraTitle">Mentora</div>
+            <div class="chat-subtitle">Grounded in your active goals, habits, and tasks</div>
+          </div>
+        </div>
+        <div class="chat-header-right">
+          <div class="ai-pill" title="AI provider status">
+            <span class="ai-dot" id="chat-ai-dot"></span>
+            <span class="ai-pill-text" id="chat-ai-status">Checking AI...</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="api-key-btn">API Key</button>
+          <a href="dashboard.html" class="btn btn-secondary btn-sm mobile-menu-btn">Dashboard</a>
+        </div>
+      </header>
+
+      <main class="chat-messages" id="chatBox" aria-live="polite">
+        <div class="chat-container" id="chatContainer">
+          <div class="welcome-state" id="welcomeState">
+            <h2>Ready when you are</h2>
+            <p>Ask Mentora for a progress review, help breaking down a task, or accountability on your daily habits.</p>
+            <div class="prompt-chips">
+              <button type="button" class="prompt-chip" data-prompt="How is my consistency looking over the last 30 days?">Review my consistency</button>
+              <button type="button" class="prompt-chip" data-prompt="What should I prioritize today based on my tasks and goals?">What should I focus on today?</button>
+              <button type="button" class="prompt-chip" data-prompt="I am struggling with procrastination today. Give me one concrete step.">Beat procrastination</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <div class="composer-wrap">
+        <form id="chatForm" class="composer-form">
+          <label for="userInput" class="sr-only">Message Mentora</label>
+          <textarea
+            id="userInput"
+            class="textarea composer-input"
+            rows="1"
+            placeholder="Message Mentora..."
+            maxlength="4000"
+            enterkeyhint="send"
+          ></textarea>
+          <button type="submit" class="btn btn-primary" id="sendBtn" disabled>Send</button>
+        </form>
+        <div class="composer-hint">
+          <span>Enter to send, Shift+Enter for new line</span>
+          <span id="activeSessionIndicator">New conversation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="bot.js"></script>
+</body>
+</html>

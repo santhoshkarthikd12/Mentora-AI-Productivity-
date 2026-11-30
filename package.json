@@ -1,0 +1,24 @@
+{
+  "name": "ai-companion",
+  "version": "1.0.0",
+  "description": "Mentora — an AI productivity companion for tracking tasks, goals, habits, mood, and accountability coaching.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check web.app/index.js && node --check web.app/onboarding.js && node --check web.app/dashboard.js && node --check web.app/bot.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "sqlite3": "^6.0.1"
+  }
+}
