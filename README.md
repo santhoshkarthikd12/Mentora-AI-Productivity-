@@ -115,4 +115,4 @@ If you discover a security issue in this repository, do not open a public issue 
 
 ## License
 
-No license file is currently included in this repository.
+Licensed under the [MIT License](LICENSE).
